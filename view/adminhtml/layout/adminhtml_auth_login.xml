@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="form.additional.info">
+            <block class="Magento\Backend\Block\Template"
+                   name="mb.demo.login.details"
+                   template="MB_DemoLogin::login/details.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MB\DemoLogin\ViewModel\LoginDetails</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
