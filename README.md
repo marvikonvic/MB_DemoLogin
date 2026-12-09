@@ -42,6 +42,8 @@ In production mode, deploy Admin static content for the locales in use.
 
 Magento masks the password field and stores its value encrypted in the database. Visitors can still read the demo password on the sign-in page because the browser needs it to fill in the form. Use only a password dedicated to the public demo account.
 
+![Magento Admin Demo Login settings showing the Enabled, Demo Username, and masked Demo Password fields](docs/screenshots/demo-login-configuration.png)
+
 ### Upgrading from `env.php`
 
 The existing `stagento_demo_login/password` setting continues to work with `demo_visitor` while both credential fields have never been saved and autofill is enabled. Once either credential field is saved in Magento Admin, a complete pair from the Admin settings is required. To migrate, save both values in Magento Admin, verify sign-in, then remove the old `stagento_demo_login` entry from `app/etc/env.php`.

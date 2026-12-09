@@ -42,6 +42,8 @@ Podrazumevana vrednost opcije **Enabled** je **Yes**. Na novoj instalaciji podac
 
 Magento maskira polje za lozinku i čuva vrednost šifrovanu u bazi. Posetioci mogu da pročitaju demo lozinku na stranici za prijavu jer je pregledaču potrebna za popunjavanje forme. Koristi samo lozinku namenjenu javnom demo nalogu.
 
+![Podešavanja za Demo Login u Magento Adminu sa poljima za uključivanje, korisničko ime i maskiranu lozinku](docs/screenshots/demo-login-configuration.png)
+
 ### Prelazak sa podešavanja u `env.php`
 
 Postojeće podešavanje `stagento_demo_login/password` nastavlja da radi sa nalogom `demo_visitor` dok nijedno polje za podatke naloga nije sačuvano i automatsko popunjavanje je uključeno. Čim sačuvaš jedno od ta dva polja u Magento Adminu, automatsko popunjavanje zahteva oba podatka iz Admin podešavanja. Za prelazak sačuvaj obe vrednosti u Magento Adminu, proveri prijavu, pa ukloni stari unos `stagento_demo_login` iz `app/etc/env.php`.
