@@ -2,11 +2,12 @@
 
 **Srpski** · [English](README.md)
 
-Popunjava formu za Magento Admin prijavu na demo instalaciji podacima javnog naloga `demo_visitor`. Posetioci se prijavljuju kroz standardnu Magento formu.
+Popunjava formu za Magento Admin prijavu na demo instalaciji podešenim podacima javnog demo naloga. Posetioci se prijavljuju kroz standardnu Magento formu.
 
 - [3. Funkcije i kompatibilnost](#3-funkcije-i-kompatibilnost)
 - [4. Instalacija](#4-instalacija)
 - [7. Konfiguracija i upotreba](#7-konfiguracija-i-upotreba)
+- [9. Demo](#9-demo)
 
 ## 3. Funkcije i kompatibilnost
 
@@ -32,12 +33,19 @@ U produkcijskom režimu generiši statičke fajlove za Admin i jezike koje koris
 
 ## 7. Konfiguracija i upotreba
 
-Napravi Admin nalog `demo_visitor` sa zasebnom rolom koja daje samo predviđene demo dozvole. Dodaj sledeću stavku u niz u fajlu `app/etc/env.php`:
+1. Napravi poseban javni demo nalog u **System → Permissions → All Users** i dodeli mu rolu samo sa dozvolama koje su potrebne posetiocima.
+2. U **Stores → Configuration → MB → Demo Login** izaberi **Default Config**. Za pristup je potrebna ACL dozvola **Demo Login Configuration**. Javnoj demo roli nemoj dodeliti pristup konfiguraciji.
+3. Postavi **Enabled** na **Yes**, upiši **Demo Username** i **Demo Password** tako da odgovaraju podacima demo naloga, pa klikni **Save Config**.
+4. Otvori stranicu za prijavu u Magento Admin u privatnom prozoru pregledača da proveriš automatsko popunjavanje.
 
-```php
-'stagento_demo_login' => [
-    'password' => 'OVDE_UPIŠI_JAVNU_DEMO_LOZINKU',
-],
-```
+Podrazumevana vrednost opcije **Enabled** je **Yes**. Na novoj instalaciji podaci naloga su prazni, pa forma ostaje prazna. Postavi **Enabled** na **No** da isključiš automatsko popunjavanje. Ako promeniš korisničko ime ili lozinku u **All Users**, ažuriraj iste vrednosti i ovde.
 
-Pokreni `php bin/magento cache:clean config` i otvori Admin prijavu u privatnom prozoru. Modul radi tek kad uneseš lozinku. Posetioci mogu da pročitaju podešenu lozinku sa stranice, pa koristi posebnu demo lozinku i drži `app/etc/env.php` izvan kontrole verzija.
+Magento maskira polje za lozinku i čuva vrednost šifrovanu u bazi. Posetioci mogu da pročitaju demo lozinku na stranici za prijavu jer je pregledaču potrebna za popunjavanje forme. Koristi samo lozinku namenjenu javnom demo nalogu.
+
+### Prelazak sa podešavanja u `env.php`
+
+Postojeće podešavanje `stagento_demo_login/password` nastavlja da radi sa nalogom `demo_visitor` dok nijedno polje za podatke naloga nije sačuvano i automatsko popunjavanje je uključeno. Čim sačuvaš jedno od ta dva polja u Magento Adminu, automatsko popunjavanje zahteva oba podatka iz Admin podešavanja. Za prelazak sačuvaj obe vrednosti u Magento Adminu, proveri prijavu, pa ukloni stari unos `stagento_demo_login` iz `app/etc/env.php`.
+
+## 9. Demo
+
+[Otvori prijavu za Stagento demo Admin](https://demo.stagento.com/admin_hooi9oz/)

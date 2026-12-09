@@ -2,11 +2,12 @@
 
 [Srpski](README.sr.md) · **English**
 
-Prefills the Magento Admin sign-in form on a demo installation with the public `demo_visitor` account. Visitors still submit the standard Magento form.
+Prefills the Magento Admin sign-in form on a demo installation with a configurable public demo account. Visitors still submit the standard Magento form.
 
 - [3. Features and compatibility](#3-features-and-compatibility)
 - [4. Installation](#4-installation)
 - [7. Configuration and use](#7-configuration-and-use)
+- [9. Demo](#9-demo)
 
 ## 3. Features and compatibility
 
@@ -32,12 +33,19 @@ In production mode, deploy Admin static content for the locales in use.
 
 ## 7. Configuration and use
 
-Create an Admin user named `demo_visitor` with a dedicated role that grants only the intended demo permissions. Add the following entry to the array in `app/etc/env.php`:
+1. Create a dedicated public demo account in **System → Permissions → All Users** and assign a role with only the permissions visitors need.
+2. In **Stores → Configuration → MB → Demo Login**, select **Default Config**. Access requires the **Demo Login Configuration** ACL permission. Keep configuration access off the public demo role.
+3. Set **Enabled** to **Yes**, enter **Demo Username** and **Demo Password** to match the demo account, then click **Save Config**.
+4. Open the Magento Admin sign-in page in a private browser window to verify autofill.
 
-```php
-'stagento_demo_login' => [
-    'password' => 'REPLACE_WITH_THE_PUBLIC_DEMO_PASSWORD',
-],
-```
+**Enabled** defaults to **Yes**. A fresh installation starts with empty credentials and leaves the form blank. Set **Enabled** to **No** to turn autofill off. If you change the username or password in **All Users**, update the same values here.
 
-Run `php bin/magento cache:clean config` and open the Admin sign-in page in a private browser window. The module does nothing until a nonempty password is set. Visitors can read the configured password from the page, so use a dedicated demo password and keep `app/etc/env.php` outside version control.
+Magento masks the password field and stores its value encrypted in the database. Visitors can still read the demo password on the sign-in page because the browser needs it to fill in the form. Use only a password dedicated to the public demo account.
+
+### Upgrading from `env.php`
+
+The existing `stagento_demo_login/password` setting continues to work with `demo_visitor` while both credential fields have never been saved and autofill is enabled. Once either credential field is saved in Magento Admin, a complete pair from the Admin settings is required. To migrate, save both values in Magento Admin, verify sign-in, then remove the old `stagento_demo_login` entry from `app/etc/env.php`.
+
+## 9. Demo
+
+[Open the Stagento demo Admin sign-in](https://demo.stagento.com/admin_hooi9oz/)
