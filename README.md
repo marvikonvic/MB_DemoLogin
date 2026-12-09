@@ -8,6 +8,7 @@ Prefills the Magento Admin sign-in form on a demo installation with a configurab
 - [4. Installation](#4-installation)
 - [7. Configuration and use](#7-configuration-and-use)
 - [9. Demo](#9-demo)
+- [12. License](#12-license)
 
 ## 3. Features and compatibility
 
@@ -51,3 +52,7 @@ The existing `stagento_demo_login/password` setting continues to work with `demo
 ## 9. Demo
 
 [Open the Stagento demo Admin sign-in](https://demo.stagento.com/admin_hooi9oz/)
+
+## 12. License
+
+This module is licensed under the [GNU General Public License, version 3 or later](LICENSE) (`GPL-3.0-or-later`).
