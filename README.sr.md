@@ -8,6 +8,7 @@ Popunjava formu za Magento Admin prijavu na demo instalaciji podešenim podacima
 - [4. Instalacija](#4-instalacija)
 - [7. Konfiguracija i upotreba](#7-konfiguracija-i-upotreba)
 - [9. Demo](#9-demo)
+- [12. Licenca](#12-licenca)
 
 ## 3. Funkcije i kompatibilnost
 
@@ -51,3 +52,7 @@ Postojeće podešavanje `stagento_demo_login/password` nastavlja da radi sa nalo
 ## 9. Demo
 
 [Otvori prijavu za Stagento demo Admin](https://demo.stagento.com/admin_hooi9oz/)
+
+## 12. Licenca
+
+Modul je dostupan pod [GNU Opštom javnom licencom, verzija 3 ili novija](LICENSE) (`GPL-3.0-or-later`).
