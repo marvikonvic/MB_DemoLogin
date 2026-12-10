@@ -1,5 +1,11 @@
 # MB_DemoLogin
 
+![MB_DemoLogin - Demo prijava za Magento 2 Admin](docs/images/demo-login-banner-sr.png)
+
+[![Magento 2](https://img.shields.io/badge/Magento-2-EE672F)](https://github.com/magento/magento2)
+[![PHP 8.3, 8.4, 8.5](https://img.shields.io/badge/PHP-8.3%20%7C%208.4%20%7C%208.5-777BB4)](https://github.com/magento/magento2/blob/2.4.9/composer.json)
+[![Provereno: Magento 2.4.9 (izolovane provere)](https://img.shields.io/badge/Provereno%20%28izolovano%29-Magento%202.4.9-2E8540)](#3-funkcije-i-kompatibilnost)
+
 **Srpski** · [English](README.md)
 
 Popunjava formu za Magento Admin prijavu na demo instalaciji podešenim podacima javnog demo naloga. Posetioci se prijavljuju kroz standardnu Magento formu.
@@ -17,6 +23,8 @@ Popunjava formu za Magento Admin prijavu na demo instalaciji podešenim podacima
 Modul popunjava prazna polja i čuva postojeći unos. Kada korisnik promeni korisničko ime, modul briše popunjenu lozinku ako se još podudara sa demo lozinkom.
 
 Modul koristi Magento Backend layout za prijavu, view model i RequireJS komponentu. Pogledaj [Composer zahteve](composer.json). Layout i nazivi polja provereni su prema Magento Open Source 2.4.9. PHP lint i izolovane provere šablona i JavaScript-a su prošli. Instalaciju i prijavu još treba proveriti na aktivnoj Magento instanci.
+
+PHP bedž prikazuje verzije navedene u [Composer zahtevima za Magento Open Source 2.4.9](https://github.com/magento/magento2/blob/2.4.9/composer.json).
 
 ## 4. Instalacija
 

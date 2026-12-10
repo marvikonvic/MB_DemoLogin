@@ -1,5 +1,11 @@
 # MB_DemoLogin
 
+![MB_DemoLogin - Magento 2 Admin Demo Login](docs/images/demo-login-banner-en.png)
+
+[![Magento 2](https://img.shields.io/badge/Magento-2-EE672F)](https://github.com/magento/magento2)
+[![PHP 8.3, 8.4, 8.5](https://img.shields.io/badge/PHP-8.3%20%7C%208.4%20%7C%208.5-777BB4)](https://github.com/magento/magento2/blob/2.4.9/composer.json)
+[![Tested: Magento 2.4.9 (isolated checks)](https://img.shields.io/badge/Tested%20%28isolated%29-Magento%202.4.9-2E8540)](#3-features-and-compatibility)
+
 [Srpski](README.sr.md) · **English**
 
 Prefills the Magento Admin sign-in form on a demo installation with a configurable public demo account. Visitors still submit the standard Magento form.
@@ -17,6 +23,8 @@ Prefills the Magento Admin sign-in form on a demo installation with a configurab
 The module fills empty fields and leaves existing input alone. Changing the username clears the prefilled password if it still matches the demo password.
 
 The module uses a Magento Backend login layout, a view model, and a RequireJS component. See [Composer requirements](composer.json). The layout and field names were checked against Magento Open Source 2.4.9. PHP lint and isolated template and JavaScript checks passed. Installation and sign-in have yet to be verified on a live Magento instance.
+
+The PHP badge shows the versions declared by [Magento Open Source 2.4.9](https://github.com/magento/magento2/blob/2.4.9/composer.json).
 
 ## 4. Installation
 
